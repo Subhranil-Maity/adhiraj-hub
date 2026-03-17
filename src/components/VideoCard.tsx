@@ -1,5 +1,7 @@
 import { CheckCircle2, MoreVertical } from "lucide-react";
 
+const CREATOR_URL = "https://sandovallegacygroup.com/wp-content/uploads/2025/08/Screenshot-2025-08-14-at-9.19.56-AM-854x675.png";
+
 export interface VideoInfo {
   id: string;
   title: string;
@@ -19,7 +21,7 @@ export default function VideoCard({ video }: { video: VideoInfo }) {
         <img
           src={video.thumbnail}
           alt={video.title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 blur-md group-hover:blur-sm"
         />
         <div className="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-xs font-medium text-white">
           {video.duration}
@@ -28,10 +30,11 @@ export default function VideoCard({ video }: { video: VideoInfo }) {
       
       <div className="flex gap-3 items-start">
         <div className="h-9 w-9 shrink-0 rounded-full bg-surface overflow-hidden">
-           {/* Placeholder Avatar */}
-           <div className="h-full w-full bg-gray-700 flex items-center justify-center text-xs font-bold">
-             {video.uploader.charAt(0)}
-           </div>
+           <img
+             src={CREATOR_URL}
+             alt={`${video.uploader} avatar`}
+             className="h-full w-full object-cover"
+           />
         </div>
         <div className="flex flex-col flex-1">
           <h3 className="line-clamp-2 text-sm font-semibold leading-tight text-white group-hover:text-primary transition-colors">
