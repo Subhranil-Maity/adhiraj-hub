@@ -1,6 +1,6 @@
 import { CheckCircle2, MoreVertical } from "lucide-react";
-
-const CREATOR_URL = "https://sandovallegacygroup.com/wp-content/uploads/2025/08/Screenshot-2025-08-14-at-9.19.56-AM-854x675.png";
+import { CREATOR_URL } from "@/lib/dummy-data";
+import Link from "next/link";
 
 export interface VideoInfo {
   id: string;
@@ -15,7 +15,7 @@ export interface VideoInfo {
 
 export default function VideoCard({ video }: { video: VideoInfo }) {
   return (
-    <div className="flex flex-col gap-3 group cursor-pointer">
+    <Link href={`/watch/${video.id}`} className="flex flex-col gap-3 group cursor-pointer block">
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-surface">
         {/* Placeholder Thumbnail */ }
         <img
@@ -54,6 +54,6 @@ export default function VideoCard({ video }: { video: VideoInfo }) {
            <MoreVertical className="h-5 w-5" />
         </button>
       </div>
-    </div>
+    </Link>
   );
 }
