@@ -14,7 +14,7 @@ const DUMMY_VIDEOS: VideoInfo[] = Array.from({ length: 16 }).map((_, i) => ({
 export default function Home() {
   return (
     <div className="pb-10">
-      <div className="flex gap-3 overflow-x-auto pb-4 mb-6 scrollbar-hide">
+      <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-4 mb-4 sm:mb-6 scrollbar-hide px-4 sm:px-0 -mx-4 sm:mx-0">
         {["All", "Trending", "Newest", "Premium", "Verified Creators", "VR 360", "4K HDR"].map((tag, i) => (
           <button
             key={i}
